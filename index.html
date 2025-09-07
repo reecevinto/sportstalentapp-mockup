@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sports Talent App - MVP Mockup</title>
+        <style>
+        :root {
+            --primary-color: #007BFF;
+            --secondary-color: #5B5B5B;
+            --background-color: #f8f9fa;
+            --card-bg-color: #ffffff;
+            --text-color: #333;
+            --light-gray: #e9ecef;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .phone-mockup {
+            width: 375px;
+            height: 812px;
+            background: #000;
+            border-radius: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            border: 10px solid #222;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background-color: var(--background-color);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .phone-screen::-webkit-scrollbar {
+            width: 0;
+        }
+
+        header {
+            background-color: var(--card-bg-color);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--light-gray);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-around;
+            background-color: var(--card-bg-color);
+            border-top: 1px solid var(--light-gray);
+            padding: 10px 0;
+            position: sticky;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-size: 0.75rem;
+            transition: color 0.2s;
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+
+        .nav-item i {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .card {
+            background-color: var(--card-bg-color);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Home Screen */
+        #home .card {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        #home .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        #home .card-body {
+            padding: 20px;
+        }
+        
+        /* Profile Screen */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            margin: 0 auto 10px;
+            background-image: url('https://placehold.co/120x120?text=Profile');
+            background-size: cover;
+        }
+
+        .profile-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .profile-details {
+            color: var(--secondary-color);
+            font-size: 1rem;
+        }
+        
+        .profile-section-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .stat-item {
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-item .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-item .label {
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+        }
+
+        .video-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .video-thumbnail {
+            width: 100%;
+            height: 120px;
+            background-color: #333;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .video-thumbnail::before {
+            content: "▶";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* Search Screen */
+        .search-bar {
+            width: 100%;
+            padding: 12px;
+            font-size: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--light-gray);
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        .filter-btn {
+            background-color: var(--light-gray);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .athlete-card {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .athlete-card img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        .athlete-info h4 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .athlete-info p {
+            margin: 5px 0 0;
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+        
+        /* Message Screen */
+        .message-list .card {
+            cursor: pointer;
+        }
+        
+        .message-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .message-item img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        .message-content {
+            flex-grow: 1;
+        }
+        
+        .message-content h5 {
+            margin: 0;
+            font-size: 1rem;
+        }
+        
+        .message-content p {
+            margin: 5px 0 0;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* Chat Screen */
+        #chat-view {
+            display: none;
+            height: 100%;
+            flex-direction: column;
+        }
+
+        #chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .message-bubble {
+            background-color: var(--light-gray);
+            padding: 10px 15px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            max-width: 80%;
+        }
+
+        .sent {
+            background-color: var(--primary-color);
+            color: white;
+            margin-left: auto;
+        }
+
+        #chat-input-bar {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        #chat-input {
+            flex-grow: 1;
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid var(--light-gray);
+            margin-right: 10px;
+        }
+
+        #send-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        /* Utility */
+        .hidden {
+            display: none !important;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+        }
+        
+        /* FontAwesome Icons */
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
+    </style>
+    </head>
+    <body>
+
+        <div class="phone-mockup">
+            <div class="phone-screen" id="app-screen">
+                <div id="home" class="screen">
+                    <header>
+                        <h1>Future Stars</h1>
+                        <i class="fas fa-search"
+                            onclick="showScreen('search')"></i>
+                    </header>
+                    <div class="content">
+                        <div class="card post">
+                            <img
+                                src="https://placehold.co/400x200?text=Athlete+Highlight"
+                                alt="Highlight video thumbnail">
+                            <div class="card-body">
+                                <h4>John Doe just committed to a D1 school!</h4>
+                                <p class="text-secondary">@JohnDoe | 2h ago</p>
+                                <p>Hard work pays off! Congrats to John on his
+                                    commitment. #FutureStars #Commitment
+                                    #Basketball</p>
+                            </div>
+                        </div>
+                        <div class="card post">
+                            <img
+                                src="https://placehold.co/400x200?text=Recruiter+Tips"
+                                alt="Recruiter post">
+                            <div class="card-body">
+                                <h4>Recruiting Coach posted:</h4>
+                                <p>@CoachSmith | 5h ago</p>
+                                <p>Tip for aspiring athletes: Don't
+                                    underestimate the power of a strong
+                                    highlight reel. Make sure it's well-edited
+                                    and concise!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="search" class="screen hidden">
+                    <header>
+                        <h1>Search Athletes</h1>
+                        <i class="fas fa-filter"
+                            onclick="alert('Filters coming soon!')"></i>
+                    </header>
+                    <div class="content">
+                        <input type="text" class="search-bar"
+                            placeholder="Search by name, sport, or position...">
+                        <div class="athlete-card"
+                            onclick="showScreen('profile')">
+                            <img src="https://placehold.co/60x60?text=P1"
+                                alt="Athlete profile picture">
+                            <div class="athlete-info">
+                                <h4>Michael B.</h4>
+                                <p>Basketball | Point Guard</p>
+                                <p>Height: 6'2" | Stats: 25 PPG</p>
+                            </div>
+                        </div>
+                        <div class="athlete-card">
+                            <img src="https://placehold.co/60x60?text=P2"
+                                alt="Athlete profile picture">
+                            <div class="athlete-info">
+                                <h4>Sarah L.</h4>
+                                <p>Soccer | Forward</p>
+                                <p>Stats: 18 goals, 7 assists</p>
+                            </div>
+                        </div>
+                        <div class="athlete-card">
+                            <img src="https://placehold.co/60x60?text=P3"
+                                alt="Athlete profile picture">
+                            <div class="athlete-info">
+                                <h4>Chris M.</h4>
+                                <p>Football | Quarterback</p>
+                                <p>Stats: 3,200 passing yards</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="profile" class="screen hidden">
+                    <header>
+                        <i class="fas fa-chevron-left"
+                            onclick="showScreen('search')"></i>
+                        <h1>Athlete Profile</h1>
+                        <i class="fas fa-ellipsis-v"></i>
+                    </header>
+                    <div class="content">
+                        <div class="profile-header">
+                            <div class="profile-pic"
+                                style="background-image: url('https://placehold.co/120x120?text=Michael+B.');"></div>
+                            <h2 class="profile-name">Michael B.</h2>
+                            <p class="profile-details">Basketball | Point Guard
+                                | Senior</p>
+                            <button class="btn btn-primary"
+                                onclick="showScreen('messages')">Message</button>
+                        </div>
+                        <div class="card">
+                            <div class="profile-section-title">Key Stats</div>
+                            <div class="stats-grid">
+                                <div class="stat-item"><div
+                                        class="value">6'2"</div><div
+                                        class="label">Height</div></div>
+                                <div class="stat-item"><div
+                                        class="value">185</div><div
+                                        class="label">Weight</div></div>
+                                <div class="stat-item"><div
+                                        class="value">25.3</div><div
+                                        class="label">PPG</div></div>
+                                <div class="stat-item"><div
+                                        class="value">8.1</div><div
+                                        class="label">Assists</div></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="profile-section-title">Video
+                                Highlights</div>
+                            <div class="video-gallery">
+                                <div class="video-thumbnail"></div>
+                                <div class="video-thumbnail"></div>
+                                <div class="video-thumbnail"></div>
+                                <div class="video-thumbnail"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="messages" class="screen hidden">
+                    <header>
+                        <h1>Messages</h1>
+                        <i class="fas fa-plus"></i>
+                    </header>
+                    <div class="content message-list">
+                        <div class="card message-item"
+                            onclick="showChat('Recruiter A')">
+                            <img
+                                src="https://placehold.co/50x50?text=Recruiter+A"
+                                alt="Profile picture">
+                            <div class="message-content">
+                                <h5>Recruiter A</h5>
+                                <p>Hey Michael, saw your profile and...</p>
+                            </div>
+                        </div>
+                        <div class="card message-item"
+                            onclick="showChat('Coach B')">
+                            <img src="https://placehold.co/50x50?text=Coach+B"
+                                alt="Profile picture">
+                            <div class="message-content">
+                                <h5>Coach B</h5>
+                                <p>Thanks for sending over your...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="chat-view" class="screen hidden">
+                    <header>
+                        <i class="fas fa-chevron-left"
+                            onclick="showScreen('messages'); document.getElementById('chat-view').style.display='none';"></i>
+                        <h1 id="chat-header-name">Recruiter A</h1>
+                        <i class="fas fa-ellipsis-v"></i>
+                    </header>
+                    <div id="chat-messages">
+                        <div class="message-bubble">Hello Michael, I came across
+                            your profile and was very impressed with your
+                            stats.</div>
+                        <div class="message-bubble sent">Thanks for reaching
+                            out! What school are you with?</div>
+                    </div>
+                    <div id="chat-input-bar">
+                        <input type="text" id="chat-input"
+                            placeholder="Type a message...">
+                        <button id="send-btn">Send</button>
+                    </div>
+                </div>
+
+                <div class="nav-bar">
+                    <a href="#" class="nav-item active"
+                        onclick="showScreen('home');">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showScreen('search')">
+                        <i class="fas fa-search"></i>
+                        <span>Search</span>
+                    </a>
+                    <a href="#" class="nav-item"
+                        onclick="showScreen('messages')">
+                        <i class="fas fa-comments"></i>
+                        <span>Messages</span>
+                    </a>
+                    <a href="#" class="nav-item"
+                        onclick="showScreen('profile')">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Profile</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <script>
+        const screens = document.querySelectorAll('.screen');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        function showScreen(screenId) {
+            screens.forEach(screen => {
+                screen.classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.href.includes(screenId)) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Special handling for the chat view, which is not a top-level nav item
+            if (screenId === 'messages') {
+                document.getElementById('chat-view').style.display = 'none';
+            }
+        }
+
+        function showChat(name) {
+            document.getElementById('messages').classList.add('hidden');
+            document.getElementById('chat-view').style.display = 'flex';
+            document.getElementById('chat-header-name').textContent = name;
+        }
+
+        // Initially show the home screen
+        document.addEventListener('DOMContentLoaded', () => {
+            showScreen('home');
+        });
+    </script>
+
+    </body>
+</html>
